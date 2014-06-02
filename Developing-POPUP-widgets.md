@@ -28,4 +28,4 @@
 
 ## Finalizing
 
-1. When you're near completion you'll want to install the widget to fully test the final project (and make sure the storage data works). Navigate into your sandbox folder and build your widget with `grunt --widget=your-widget package`, then navigate to the root Materia folder and......
+1. When you're near completion you'll want to install the widget to fully test the final project (and make sure the storage data works). Navigate into your sandbox folder and build your widget with `grunt --widget=your-widget package`, then navigate to the root Materia folder and install it with `php oil r widget:install -u -f static/widget/sandbox/source/your-project/_output/your-project.wigt`
