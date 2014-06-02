@@ -13,7 +13,12 @@
 
 ## Installing the older flash widget
 
-1. Put the older flash wigt file in your root Materia folder
+1. Put the older flash wigt file in your root Materia folder (the actual location is ill-relevant but putting the file here will make our commands easier)
+2. If you have PHP installed on your machine navigate in the command line to your root Materia folder and run this command to install the widget: `php oil r widget:install -u -f the-flash-widget.wigt`.
+3. If you don't have PHP installed on your machine ssh into your vagrant machine with `vagrant ssh`, then navigate to the root Materia folder with `cd /mnt/host`, then run the install command: `php oil r widget:install -u -f the-flash-widget.wigt` 
+4. In your browser go to your Materia's widget catalog and create & publish a new Flash Cards widget. This widget is a placeholder - we'll transform it to the newly installed popup widget in the next steps
+5. Using Sequel Pro or a similar SQL editing program look in the 'widget' table to determine the id of the widget you just installed. Then, in the 'widget_instance' table change the widget_id of the Flash Cards widget you created to the newly installed widget's id.
+6. This will install the widget to your local Materia install. Navigate to 'My Widgets' to see the installed widget. You can use this widget as a reference.
 
 ## Developing your widget
 
@@ -23,4 +28,4 @@
 
 ## Finalizing
 
-1. When you're near completion you'll want to install the widget to fully test the final project (and make sure the storage data works)
+1. When you're near completion you'll want to install the widget to fully test the final project (and make sure the storage data works). Navigate into your sandbox folder and build your widget with `grunt --widget=your-widget package`, then navigate to the root Materia folder and......
