@@ -15,7 +15,7 @@
 
 1. Put the older flash wigt file in your root Materia folder (the actual location is irrelevant but putting the file here will make our commands easier)
 2. If you have PHP installed on your machine navigate in the command line to your root Materia folder and run this command to install the widget: `php oil r widget:install -u -f the-flash-widget.wigt`.
-3. If you don't have PHP installed on your machine ssh into your vagrant machine with `vagrant ssh`, then navigate to the root Materia folder with `cd /mnt/host`, then run the install command: `php oil r widget:install -u -f the-flash-widget.wigt`
+3. If you don't have PHP installed on your machine ssh into your vagrant machine with `vagrant ssh`, then navigate to the root Materia folder with `cd /mnt/host/current`, then run the install command: `php oil r widget:install -u -f the-flash-widget.wigt`
 4. Create a new instance of this widget by running `php oil r widget:create_instance -i` and follow the prompts. For the user you'll want to use "~author", and when it asks you to create a stub qset you'll need to answer yes. 
 5. This will install the widget to your local Materia install. Navigate to 'My Widgets' to see the installed widget. You can use this widget as a reference.
 
