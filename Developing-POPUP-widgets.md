@@ -29,8 +29,8 @@
 
 POPUP widgets utilize the storage feature of Materia, which allows arbitrary data to be stored along with the widget and the user who is taking the widget. This data can then be used in Psychology classes as a data source to analyze. Every POPUP widget uses this feature. Here's how it works:
 
-*. Take a look at the old Flash source code for the text `storage.addTable` and `storage.insert`. In Flash this is how the developers store data with the widget. `storage.addTable` creates a table (if it doesn't exist). `storage.insert` adds data to that table.
-*. Take a look at the widget-app.coffee file in the popup-example project. You should see `MateriaService.createStorageTable` and `MateriaService.insertStorageRow`. This is the new angular way to create tables and insert data into them. The syntax is slightly different, so here's a comparison:
+* Take a look at the old Flash source code for the text `storage.addTable` and `storage.insert`. In Flash this is how the developers store data with the widget. `storage.addTable` creates a table (if it doesn't exist). `storage.insert` adds data to that table.
+* Take a look at the widget-app.coffee file in the popup-example project. You should see `MateriaService.createStorageTable` and `MateriaService.insertStorageRow`. This is the new angular way to create tables and insert data into them. The syntax is slightly different, so here's a comparison:
 
 ### Create a storage table:
 * *Flash (old):*   `storage.addTable('ExampleTable', 'ReactionTime', 'KeyPressed');`
@@ -39,6 +39,8 @@ POPUP widgets utilize the storage feature of Materia, which allows arbitrary dat
 ### Insert data into a storage table:
 * *Flash (old):*   `storage.insert('ExampleTable', foo, bar);`
 * *Angular (new):* `MateriaService.insertStorageRow('ExampleTable', [foo, bar]);`
+
+### Workflow:
 
 * Typically you'll want some sort of data object either in a controller you create or in the widgetCtrl to store the data you care about. Your widget will then add stuff to that data object, then use the MateriaService to create the storage table and insert your data into it. You can see an example inside widget-app.coffee of the popup-example project.
 * You'll need to look inside the Flash code to determine what data to send and how to calculate that data.
