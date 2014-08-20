@@ -25,6 +25,26 @@
 2. Edit your project source folder in your favorite text editor. **HEY, LISTEN:** Don't edit any files inside the sandbox/your-project folder, only edit the files in sandbox/source/your-project. The grunt task will overwrite any files in sandbox/your-project.
 3. View your project at `http://localhost:8080/sandbox/your-project/demo`.
 
+## Storing Data
+
+POPUP widgets utilize the storage feature of Materia, which allows arbitrary data to be stored along with the widget and the user who is taking the widget. This data can then be used in Psychology classes as a data source to analyze. Every POPUP widget uses this feature. Here's how it works:
+
+*. Take a look at the old Flash source code for the text `storage.addTable` and `storage.insert`. In Flash this is how the developers store data with the widget. `storage.addTable` creates a table (if it doesn't exist). `storage.insert` adds data to that table.
+*. Take a look at the widget-app.coffee file in the popup-example project. You should see `MateriaService.createStorageTable` and `MateriaService.insertStorageRow`. This is the new angular way to create tables and insert data into them. The syntax is slightly different, so here's a comparison:
+
+### Create a storage table:
+*Flash (old):*   `storage.addTable('ExampleTable', 'ReactionTime', 'KeyPressed');`
+*Angular (new):* `MateriaService.createStorageTable('ExampleTable', ['ReactionTime', 'KeyPressed']);`
+
+### Insert data into a storage table:
+*Flash (old):*   `storage.insert('ExampleTable', foo, bar);`
+*Angular (new):* `MateriaService.insertStorageRow('ExampleTable', [foo, bar]);`
+
+* Typically you'll want some sort of data object either in a controller you create or in the widgetCtrl to store the data you care about. Your widget will then add stuff to that data object, then use the MateriaService to create the storage table and insert your data into it. You can see an example inside widget-app.coffee of the popup-example project.
+* You'll need to look inside the Flash code to determine what data to send and how to calculate that data.
+* When you have inserted all the data you need to you'll want to call `MateriaService.widgetCompleted()` - this tells Materia that the user has finished the widget and will send all of the data to Materia.
+* While developing your widget you can call `MateriaService.getStorageTableValues` to test the table. If you created a table called "ExampleTable" you could call `console.log(MateriaService.getStorageTableValues('ExampleTable'));` to test this. Of course you won't want to leave any console.log statements in your code as you finish developing your widget.
+
 ## Finalizing
 
 1. When you're near completion you'll want to install the widget to fully test the final project (and make sure the storage data works). Navigate into your sandbox folder and build your widget with `grunt --widget=your-widget package`, then navigate to the root Materia folder and install it with `php oil r widget:install -u -f static/widget/sandbox/source/your-project/_output/your-project.wigt`
