@@ -27,16 +27,16 @@
 
 ## Storing Data
 
-POPUP widgets utilize the storage feature of Materia, which allows arbitrary data to be stored along with the widget and the user who is taking the widget. This data can then be used in Psychology classes as a data source to analyze. Every POPUP widget uses this feature. Here's how it works:
+POPUP widgets utilize the storage feature of Materia, which allows arbitrary data to be stored along with the widget and the user who is taking the widget. This data can then be used in Psychology classes as a data source to analyze. Every POPUP widget uses this feature. Here's how to get started:
 
 * Take a look at the old Flash source code for the text `storage.addTable` and `storage.insert`. In Flash this is how the developers store data with the widget. `storage.addTable` creates a table (if it doesn't exist). `storage.insert` adds data to that table.
-* Take a look at the widget-app.coffee file in the popup-example project. You should see `MateriaService.createStorageTable` and `MateriaService.insertStorageRow`. This is the new angular way to create tables and insert data into them. The syntax is slightly different, so here's a comparison:
+* Now take a look at the widget-app.coffee file in the popup-example project. You should see `MateriaService.createStorageTable` and `MateriaService.insertStorageRow`. This is the angular way to create tables and insert data into them. The syntax is slightly different, so here's a comparison:
 
-### Create a storage table:
+### To create a storage table:
 * *Flash (old):*   `storage.addTable('ExampleTable', 'ReactionTime', 'KeyPressed');`
 * *Angular (new):* `MateriaService.createStorageTable('ExampleTable', ['ReactionTime', 'KeyPressed']);`
 
-### Insert data into a storage table:
+### To insert data into a storage table:
 * *Flash (old):*   `storage.insert('ExampleTable', foo, bar);`
 * *Angular (new):* `MateriaService.insertStorageRow('ExampleTable', [foo, bar]);`
 
@@ -50,3 +50,5 @@ POPUP widgets utilize the storage feature of Materia, which allows arbitrary dat
 ## Finalizing
 
 1. When you're near completion you'll want to install the widget to fully test the final project (and make sure the storage data works). Navigate into your sandbox folder and build your widget with `grunt --widget=your-widget package`, then navigate to the root Materia folder and install it with `php oil r widget:install -u -f static/widget/sandbox/source/your-project/_output/your-project.wigt`
+2. Now you'll need to create an instance of your widget. To do this run `php oil r widget:create_instance -i` and follow the prompts. For the user you'll want to use "~author", and when it asks you to create a stub qset you'll need to answer yes.
+3. Navigate to your Materia install in your browser and find the instance you created in the previous step. Copy the link and test your widget (don't use Preview mode - this won't save storage data). Once you've tested your widget refresh the page and select your widget again - you should see a 'Data' tab with the storage data that your widget saved. You'll want to make sure your data is what you expect and matches the Flash widget (Zach can provide you with a sample of the data for the Flash widgets).
