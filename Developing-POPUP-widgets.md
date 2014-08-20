@@ -33,12 +33,12 @@ POPUP widgets utilize the storage feature of Materia, which allows arbitrary dat
 *. Take a look at the widget-app.coffee file in the popup-example project. You should see `MateriaService.createStorageTable` and `MateriaService.insertStorageRow`. This is the new angular way to create tables and insert data into them. The syntax is slightly different, so here's a comparison:
 
 ### Create a storage table:
-*Flash (old):*   `storage.addTable('ExampleTable', 'ReactionTime', 'KeyPressed');`
-*Angular (new):* `MateriaService.createStorageTable('ExampleTable', ['ReactionTime', 'KeyPressed']);`
+* *Flash (old):*   `storage.addTable('ExampleTable', 'ReactionTime', 'KeyPressed');`
+* *Angular (new):* `MateriaService.createStorageTable('ExampleTable', ['ReactionTime', 'KeyPressed']);`
 
 ### Insert data into a storage table:
-*Flash (old):*   `storage.insert('ExampleTable', foo, bar);`
-*Angular (new):* `MateriaService.insertStorageRow('ExampleTable', [foo, bar]);`
+* *Flash (old):*   `storage.insert('ExampleTable', foo, bar);`
+* *Angular (new):* `MateriaService.insertStorageRow('ExampleTable', [foo, bar]);`
 
 * Typically you'll want some sort of data object either in a controller you create or in the widgetCtrl to store the data you care about. Your widget will then add stuff to that data object, then use the MateriaService to create the storage table and insert your data into it. You can see an example inside widget-app.coffee of the popup-example project.
 * You'll need to look inside the Flash code to determine what data to send and how to calculate that data.
