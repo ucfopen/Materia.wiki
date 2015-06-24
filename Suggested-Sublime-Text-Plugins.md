@@ -1,3 +1,3 @@
-Trailing Spaces
-Git Gutter
-Alignment
+* Trailing Spaces
+* Git Gutter
+* Alignment
