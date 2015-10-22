@@ -9,7 +9,7 @@ We have a custom php code sniffer standard here: https://github.com/ucfcdl/fuelp
 
 ### PHPCS command for scanning everything
 
-phpcs -d memory_limit=256M --standard=FuelPHP --ignore=fuel/core,fuel/app/config,fuel/app/view,fuel/packages/auth,fuel/packages/email,fuel/packages/oil,fuel/packages/orm,fuel/packages/parser,fuel/packages/plupload,fuel/vendor,node_modules,spec,src,static,fuel/packages/materia/vendor,fuel/app/migrations,tests --extensions=php ./
+`phpcs -d memory_limit=256M --standard=FuelPHP --ignore=fuel/core,fuel/app/config,fuel/app/view,fuel/packages/auth,fuel/packages/email,fuel/packages/oil,fuel/packages/orm,fuel/packages/parser,fuel/packages/plupload,fuel/vendor,node_modules,spec,src,static,fuel/packages/materia/vendor,fuel/app/migrations,tests --extensions=php ./`
 
 
 # CoffeeScript
