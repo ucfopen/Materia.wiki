@@ -50,4 +50,4 @@ Splitting Angular components into their own files, such as a `main.js` file that
 
 ### Location of Example
 
-[git@clu.cdl.ucf.edu:materia/hello-world-widget.git](git@clu.cdl.ucf.edu:materia/hello-world-widget.git), `self-testing` branch. See specifically `player.html`, `src/modules/main.coffee`, `src/controllers/player.coffee`, and `tests/test.js`.
+[https://clu.cdl.ucf.edu/materia/hello-world-widget](https://clu.cdl.ucf.edu/materia/hello-world-widget), `self-testing` branch. See specifically `player.html`, `src/modules/main.coffee`, `src/controllers/player.coffee`, and `tests/test.js`.
