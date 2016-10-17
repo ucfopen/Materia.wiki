@@ -51,3 +51,25 @@ Splitting Angular components into their own files, such as a `main.js` file that
 ### Location of Example
 
 [https://clu.cdl.ucf.edu/materia/hello-world-widget](https://clu.cdl.ucf.edu/materia/hello-world-widget), `self-testing` branch. See specifically `player.html`, `src/modules/main.coffee`, `src/controllers/player.coffee`, and `tests/test.js`.
+
+## Testing timeouts
+
+### Problem
+
+Some controllers use `$timeout` or `setTimeout` to delay an action. When testing, everything should be synchronous and there shouldn't be any delays. Jasmine ignores any timeouts and just moves on.
+
+### Solution
+
+Jasmine supports using `$timeout` into your test to immediately run whatever needs to be run to continue the testing. This solution only works with `$timeout` and not `setTimeout`. To do this:
+
+1. Ensure you are using `$timeout` in the controller and not `setTimeout`
+2. Inject `$timeout` into your test
+3. Run the function or action that invokes a timeout
+4. Call `$timeout.flush()` and `$timeout.verifyNoPendingTasks()`
+5. Check for what you were expecting to happen after the timeout runs.
+
+For `setTimeout` you are supposed to use `jasmine.clock().tick()` but I have not gotten this to work and opted to change the `setTimeout`s to `$timeout` instead.
+
+### Location of Example
+
+https://clu.cdl.ucf.edu/materia/this-or-that/blob/self-testing/tests/test.coffee#L91 and https://clu.cdl.ucf.edu/materia/this-or-that/blob/self-testing/src/player.coffee#L88. This or That widget's `self-testing` branch. See specifically `tests/test.coffee` for injecting `$timeout` into tests and `src/player.coffee` for the corresponding code that is being tested.
