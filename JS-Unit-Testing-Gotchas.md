@@ -73,3 +73,19 @@ For `setTimeout` you are supposed to use `jasmine.clock().tick()` but I have not
 ### Location of Example
 
 https://clu.cdl.ucf.edu/materia/this-or-that/blob/self-testing/tests/test.coffee#L91 and https://clu.cdl.ucf.edu/materia/this-or-that/blob/self-testing/src/player.coffee#L88. This or That widget's `self-testing` branch. See specifically `tests/test.coffee` for injecting `$timeout` into tests and `src/player.coffee` for the corresponding code that is being tested.
+
+## Testing Functions that Rely on the DOM
+
+### Problem
+
+Some widgets (even angular widgets), require specific elements from the DOM to run correctly. This becomes a problem when testing with Jasmine, because Jasmine is DOM independent. Therefore, tests will fail because the DOM elements the code is trying to load does not exist in the test. Another problem with the inclusion of DOM elements is keeping each test's independence.  
+
+### Solution
+
+**Best Solution**: Remove the dependence of DOM elements if possible (especially in angular widgets). 
+
+OK Solution: Create the DOM elements needed before each test is ran, and delete the elements after each test. Creating and removing the DOM elements will provide each test with a fresh set of elements. This can all be done in javascript in the `beforeEach` function built into Jasmine.
+
+### Location of Example
+
+[https://clu.cdl.ucf.edu/materia/hangman](https://clu.cdl.ucf.edu/materia/hangman), self-testing branch. See specifically tests/test.js, `beforeEach(function(){});`
