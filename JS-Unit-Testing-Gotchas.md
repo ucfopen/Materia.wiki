@@ -89,3 +89,27 @@ OK Solution: Create the DOM elements needed before each test is ran, and delete 
 ### Location of Example
 
 [https://clu.cdl.ucf.edu/materia/hangman](https://clu.cdl.ucf.edu/materia/hangman), self-testing branch. See specifically tests/test.js, `beforeEach(function(){});`
+
+## Controlling Math.random()
+
+### Problem
+
+Some of our widgets rely on Javascript's `Math.random()` for some purpose or another. This is difficult to test since, obviously, we can't accurately predict random output. Even in cases where we're just trying to make sure input doesn't match output, there's no guarantee the test will pass.
+
+### Solution
+
+With Jasmine, it's possible to intercept calls to just about any function. We can use this to our advantage, catching any attempt by the widget to call `Math.random` and instead return our own value. We can even control that output easily by having a custom function run in the place of the original. Example:
+
+```
+var desiredOutput = 0;
+spyOn(Math, 'random').and.callFake(function (){
+    return desiredOutput;
+});
+console.log(Math.random()); // 0
+desiredOutput = 1;
+console.log(Math.random()); // 1
+```
+
+### Location of Example
+
+[https://clu.cdl.ucf.edu/materia/Dodgeball](https://clu.cdl.ucf.edu/materia/Dodgeball), angular-rewrite branch. See specifically tests for AI-driven letter choice.
