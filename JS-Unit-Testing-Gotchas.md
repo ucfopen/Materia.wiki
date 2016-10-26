@@ -122,13 +122,13 @@ An event is called that changes elements on the screen. You need to make sure th
 
 ### Solution
 
-Create the element(s) in your test - `var element = '<element id="unique"></element>` 
-Insert the element onto the DOM - ```document.body.insertAdjacentHTML(
+1.Create the element(s) in your test - `var element = '<element id="unique"></element>` 
+2.Insert the element onto the DOM - ```document.body.insertAdjacentHTML(
                 'afterbegin',
                 canvas_elements);``` 
 *Make sure to insert the element within the correct location. The example above is inserted directly after the body tag. This will make sure we are able to find the element later*
-Emit the event that needs to be tested - `$scope.$emit('change-height')`
-Expect the element to have the updated changes- `expect(document.getElementById('unique').height).toEqual(500);`
+3.Emit the event that needs to be tested - `$scope.$emit('change-height')`
+4.Expect the element to have the updated changes- `expect(document.getElementById('unique').height).toEqual(500);`
 
 ### Location of Example
 
