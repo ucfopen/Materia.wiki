@@ -113,3 +113,23 @@ console.log(Math.random()); // 1
 ### Location of Example
 
 [https://clu.cdl.ucf.edu/materia/Dodgeball](https://clu.cdl.ucf.edu/materia/Dodgeball), angular-rewrite branch. See specifically tests for AI-driven letter choice.
+
+## Need To Test Elements that are changed on Event
+
+### Problem
+
+An event is called and changes elements on the screen. You need to make sure the elements were changed appropriately.
+
+### Solution
+
+Create the element(s) in your test - `var element = '<element id="unique"></element>` 
+Insert the element onto the DOM - ```document.body.insertAdjacentHTML(
+                'afterbegin',
+                canvas_elements);``` 
+*Make sure to insert the element within the correct location. The example above is inserted directly after the body tag. This will make sure we are able to find the element later*
+Emit the event that needs to be tested - `$scope.$emit('change-height')`
+Expect the element to have the updated changes- `expect(document.getElementById('unique').height).toEqual(500);`
+
+### Location of Example
+
+https://clu.cdl.ucf.edu/materia/radar-grapher/blob/self-testing/tests/test.js#L44
