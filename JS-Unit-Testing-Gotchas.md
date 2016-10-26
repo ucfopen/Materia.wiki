@@ -114,11 +114,11 @@ console.log(Math.random()); // 1
 
 [https://clu.cdl.ucf.edu/materia/Dodgeball](https://clu.cdl.ucf.edu/materia/Dodgeball), angular-rewrite branch. See specifically tests for AI-driven letter choice.
 
-## Need To Test Elements that are changed on Event
+## Elements that are Changed on Event
 
 ### Problem
 
-An event is called and changes elements on the screen. You need to make sure the elements were changed appropriately.
+An event is called that changes elements on the screen. You need to make sure the elements were changed appropriately.
 
 ### Solution
 
