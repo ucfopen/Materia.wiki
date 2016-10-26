@@ -1,3 +1,7 @@
+##### Table of Contents  
+[Headers](#headers)
+[Emphasis](#emphasis)
+
 # Purpose
 
 This wiki will temporarily keep track of the weird nonsense that we've discovered individually while working out javascript unit testing.
