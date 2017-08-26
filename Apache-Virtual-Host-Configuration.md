@@ -10,15 +10,22 @@
 * All other PHP scripts do not execute, and result in a 404
 * All "dot" files and directories are denied
 
+## Find and Replace these strings as needed
+
+* `materia.YOUR_DOMAIN.edu`
+* `/var/www/materia`
+* `/etc/ssl/certs/materia-selfsigned.crt`
+* `/etc/ssl/private/materia-selfsigned.key`
+
 ```
 <VirtualHost *:80>
     # Redirect all traffic to HTTPS
     ServerName materia.YOUR_DOMAIN.edu
-    Redirect "/" "https://materia.school.edu/"
+    Redirect "/" "https://materia.YOUR_DOMAIN.edu/"
 </VirtualHost>
 
 <VirtualHost *:443>
-    ServerName materia.school.edu
+    ServerName materia.YOUR_DOMAIN.edu
     DocumentRoot /var/www/materia/public
     ErrorLog ${APACHE_LOG_DIR}/error.log
     CustomLog ${APACHE_LOG_DIR}/access.log combined
