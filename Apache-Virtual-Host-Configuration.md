@@ -1,14 +1,13 @@
 # Production ready Apache configuration.
 
 ## Features
-* port 80 redirects to 443
-* SSL
+* http redirects to https
 * FuelPhp Environment set to `production`
 * XSendFile enabled for speedy media delivery
 * Max Upload set to 50MB for widget package uploading
 * PHP execution restricted to FuelPHP's entry script
 * All other PHP scripts do not execute, and result in a 404
-* All "dot" files and directories are denied
+* All "dot" files and directories result in a 404
 
 ## Find and Replace these strings as needed
 
