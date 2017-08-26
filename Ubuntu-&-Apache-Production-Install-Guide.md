@@ -2,7 +2,7 @@
 
 
 * Created August 2017
-* Materia version: **v3.4.2**
+* Materia version: **v3.5.2**
 * Ubuntu version: **16.04.2 LTS**
 * MySQL version: **5.7.18**
 * PHP version: **7.0.18**
