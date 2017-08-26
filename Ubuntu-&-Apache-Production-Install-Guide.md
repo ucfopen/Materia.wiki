@@ -12,7 +12,7 @@
 Make sure apt-get's repositories are up to date
 
 ```
-> sudo apt-get update
+$ sudo apt-get update
 ```
 
 ## Install MySQL Server
@@ -20,15 +20,15 @@ Make sure apt-get's repositories are up to date
 Install mysql and run it's secure setup.  In many production configurations, the mysql server will not be on the same server, so you may be able to skip these steps.
 
 ```
-> sudo apt-get install -y mysql-server
-> sudo service mysql start
-> mysql_secure_installation
+$ sudo apt-get install -y mysql-server
+$ sudo service mysql start
+$ mysql_secure_installation
 ```
 
 Make sure the MySQL server starts on boot
 
 ```
-> sudo update-rc.d mysql defaults
+$ sudo update-rc.d mysql defaults
 ```
 
 ## Materia Database and User
@@ -36,7 +36,7 @@ Make sure the MySQL server starts on boot
 Log into the mysql database with your root user.
 
 ```
-> mysql -h localhost -u root -p
+$ mysql -h localhost -u root -p
 Welcome to the MySQL monitor.  Commands end with ; or \g.
 ...
 Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
@@ -70,7 +70,7 @@ mysql> exit
 Test your new user. This time use your materia user's password.
 
 ```
-> mysql -h localhost -u materia -p
+$ mysql -h localhost -u materia -p
 ```
 
 And let's check to see if materia can read the database.
@@ -92,12 +92,12 @@ Keep your chosen username, database name, and password for later.
 Install and start the server
 
 ```
-> sudo apt-get install -y \
+$ sudo apt-get install -y \
 apache2 \
 libapache2-mod-xsendfile \
 libapache2-mod-php
 
-> sudo service apache2 start
+$ sudo service apache2 start
 ```
 
 At this point you should be able to see the default Apache page in your browser.
@@ -105,7 +105,7 @@ At this point you should be able to see the default Apache page in your browser.
 Make sure Apache starts on boot
 
 ```
-> sudo update-rc.d apache2 defaults
+$ sudo update-rc.d apache2 defaults
 ```
 
 ## Install Memcached
@@ -113,14 +113,14 @@ Make sure Apache starts on boot
 Memcached is *not required* but **highly reccomended** for production use.
 
 ```
-> sudo apt-get install -y memcached
-> sudo service memcached start
+$ sudo apt-get install -y memcached
+$ sudo service memcached start
 ```
 
 Make sure Memcached starts on boot
 
 ```
-> sudo update-rc.d memcached defaults
+$ sudo update-rc.d memcached defaults
 ```
 
 ## Install PHP and Extensions
@@ -128,7 +128,7 @@ Make sure Memcached starts on boot
 Run the following multi-line command.
 
 ```
-> sudo apt-get install -y \
+$ sudo apt-get install -y \
 php7.0 \
 php7.0-gd \
 php7.0-bcmath \
@@ -149,14 +149,14 @@ Materia relies on your system's locales, make sure you have the locales availabl
 List all the locales on your system
 
 ```
-> locale -a
+$ locale -a
 ```
 
 If `en_US` isn't listed, install it.
 
 ```
-> sudo apt-get install -y locales
-> sudo locale-gen en_US en_US.UTF-8
+$ sudo apt-get install -y locales
+$ sudo locale-gen en_US en_US.UTF-8
 ```
 
 
@@ -165,9 +165,9 @@ If `en_US` isn't listed, install it.
 Node 6.x is needed to compile Materia's Javascript Assets
 
 ```
-> sudo apt-get install curl
-> curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
-> sudo apt-get install -y nodejs
+$ sudo apt-get install curl
+$ curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
+$ sudo apt-get install -y nodejs
 ```
 
 ## Install Git
@@ -177,9 +177,9 @@ Git is needed to clone Materia from source and to access various dependencies.
 We'll also set up a credential helper to make things easier.
 
 ```
-> sudo apt-get install -y git
-> git config --global credential.helper cache
-> git config --global credential.helper 'cache --timeout=3600'
+$ sudo apt-get install -y git
+$ git config --global credential.helper cache
+$ git config --global credential.helper 'cache --timeout=3600'
 ```
 
 ## Access to Private Materia GitHub
@@ -202,7 +202,7 @@ Next we'll install Materia's Javascript dependencies using NPM.
 
 ```
 # in /var/www/materia
-> npm install --only=production
+$ npm install --only=production
 ```
 
 >  If npm can't access materia-client-assets, your git credential cache probably timed out. Running step 1 below should should fix it.
@@ -214,14 +214,14 @@ Compile Javascript and CSS
 
 ```
 # in /var/www/materia
-> npm run postinstall
+$ npm run postinstall
 ```
 
 Install Materia's PHP dependencies with Composer
 
 ```
 # in /var/www/materia
-> composer install --no-dev --no-scripts --optimize-autoloader
+$ composer install --no-dev --no-scripts --optimize-autoloader
 ```
 
 
@@ -232,7 +232,7 @@ Run Materia's setup Wizard.
 ```bash
 # in /var/www/materia
 # When prompted, choose 'production' and run the wizard
-> php oil r install
+$ php oil r install
 ```
 > Enter `y` for all `y, n` questions.
 > 
@@ -262,7 +262,7 @@ If your network admin can provide production ready ssl certificates, use those.
 However, you may need to quickly create a temporary self-signed cert for the sake of testing.  If so, create one with this command.
 
 ```
-> openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/materia-selfsigned.key -out /etc/ssl/certs/materia-selfsigned.crt
+$ openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/materia-selfsigned.key -out /etc/ssl/certs/materia-selfsigned.crt
 ```
 
 ## Apache Configuration
@@ -270,8 +270,8 @@ However, you may need to quickly create a temporary self-signed cert for the sak
 Make sure the php and xsendfile modules are enabled.
 
 ```
-> sudo a2enmod rewrite php7.0 xsendfile ssl
-> sudo service apache2 restart
+$ sudo a2enmod rewrite php7.0 xsendfile ssl
+$ sudo service apache2 restart
 ```
 
 We'll set up Materia using virtual hosts in Apache.  This should allow Materia to share a server with other applications if needed.
@@ -279,25 +279,25 @@ We'll set up Materia using virtual hosts in Apache.  This should allow Materia t
 Set up an Apache virtual host by copying the [**vhost configuration**](https://github.com/ucfcdl/Materia/wiki/Apache-Virtual-Host-Configuration) from our wiki.
 
 ```
-> sudo nano /etc/apache2/sites-available/materia.conf
+$ sudo nano /etc/apache2/sites-available/materia.conf
 ```
 
 Enable the new virtual hosts.
 
 ```
-> sudo a2ensite materia
+$ sudo a2ensite materia
 ```
 
 Depending on what else you have running on the server, you may want to disable the default apache virtual host.
 
 ```
-> sudo a2dissite 000-default
+$ sudo a2dissite 000-default
 ```
 
 Reload Apache to accept all of your changes
 
 ```
-> sudo service apache2 reload
+$ sudo service apache2 reload
 ```
 
 Test the homepage
@@ -305,7 +305,7 @@ Test the homepage
 ```
 # If you have a domain set, use that instead of localhost
 # should output the html title tag
-> curl -ks https://localhost | grep "<title>"
+$ curl -ks https://localhost | grep "<title>"
 ```
 
 ## File Permissions
@@ -323,7 +323,7 @@ To use the admin interface, you'll need to create an admin user or add permissio
 Quickly add a new user:
 
 ```
-> env FUEL_ENV=production php oil r admin:instant_user ~materia_admin
+$ env FUEL_ENV=production php oil r admin:instant_user ~materia_admin
 User Created
 New password is ~materia_admin cy9mLFGK
 ~materia_admin now in role: basic_author
@@ -333,7 +333,7 @@ New password is ~materia_admin cy9mLFGK
 Add admin permissions to a user:
 
 ```
-> env FUEL_ENV=production php oil r admin:give_user_role ~materia_admin super_user
+$ env FUEL_ENV=production php oil r admin:give_user_role ~materia_admin super_user
 ~materia_admin now in role: super_user
 1
 ```
