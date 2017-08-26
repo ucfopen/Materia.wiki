@@ -276,17 +276,11 @@ Make sure the php and xsendfile modules are enabled.
 
 We'll set up Materia using virtual hosts in Apache.  This should allow Materia to share a server with other applications if needed.
 
-
-Materia uses 2 domain names, one for the application, and one for the static assets.
-
-Set up an apache virtual host for the main application:
+Set up an Apache virtual host by copying the [**vhost configuration**](https://github.com/ucfcdl/Materia/wiki/Apache-Virtual-Host-Configuration) from our wiki.
 
 ```
 > sudo nano /etc/apache2/sites-available/materia.conf
 ```
-
-Copy the text from the vhost.conf file in this gist.  There's [one for SSL](#file-vhosts-materia-with-ssl-conf), and [one without](#file-vhosts-materia-non-ssl-conf) (for quick testing!)
-
 
 Enable the new virtual hosts.
 
