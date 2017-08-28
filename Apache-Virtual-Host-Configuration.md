@@ -67,8 +67,7 @@
         # this isn't needed, but just to make it obvious...
         php_value engine off
 
-        order allow,deny
-        deny from all
+        Require all denied
     </FilesMatch>
 
     # Static files
@@ -82,8 +81,7 @@
 
     # Block access to all dot files and directories
     <DirectoryMatch "^\.|\/\.">
-        Order allow,deny
-        Deny from all
+        Require all denied
     </DirectoryMatch>
 
 </VirtualHost>
