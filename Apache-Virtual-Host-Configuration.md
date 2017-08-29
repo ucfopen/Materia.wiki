@@ -55,6 +55,7 @@
 
         # Allow for sizable widget uploads to the admin panel
         php_value upload_max_filesize "50M"
+        Require all granted
     </Directory>
 
     # turn on php for index.php
