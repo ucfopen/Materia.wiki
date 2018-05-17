@@ -3,7 +3,7 @@
 This install guide runs you through installing Materia and all the required software on a brand new Windows Server 2012 machine.  You may have some pieces of this already installed if you're already running a web server.
 
 
-* Created **November 2017**
+* Last Updated **May 2018**
 * Materia version: **v3.5.2**
 * Windows version: **Windows Server 2012**
 * Apache version: **2.4.28**
@@ -35,46 +35,25 @@ Materia files will appear to be a single line on Windows (it's written with unix
 Download [Notepad++](https://notepad-plus-plus.org/), [SublimeText](https://www.sublimetext.com/), [Atom](https://atom.io/) or other text editor you prefer to make editing the config files easier.
 
 
-## Visual Studio Dependancies
+## A .tgz Extraction Utility
 
-You'll need following Visual Studio packages to build and run the server software.
-
-1. vcredist_x64.exe (2013 x64)
-2. vcredist_x86.exe (2013 x86)
-3. vc_redist.x64.exe (2015 x64)
-
-Visit [Visual C++ Redistributable Packages for Visual Studio 2013](https://microsoft.com/en-gb/download/details.aspx?id=40784).
-
-Click 'Download'.
-
-Select `vcredist_x64.exe` (that's **x64**) from the list. Click 'Next'.
-
-Proceed through the installation process for Microsoft Visual C++ 2013 (x64).
+Materia releases will be compressed and packaged in `.tgz` files, for which you will need an extraction utility. [7-Zip] (https://www.7-zip.org/) is recommended, as it is both free and very easy to use.
 
 
-Visit [Visual C++ Redistributable Packages for Visual Studio 2013](https://microsoft.com/en-gb/download/details.aspx?id=40784).
+## Git for Windows
 
-Click 'Download'.
+Git is no longer required to download and install Materia, but the tools available in [Git for Windows] (https://gitforwindows.org/) are still helpful for some of the other steps in the process - namely, Git Bash is a more readily usable terminal application over Command Prompt, and also enables the usage of an OpenSSL plugin for generating our own SSL certificates (more on that later).
 
-Select `vcredist_x86.exe` (that's **x86** this time) from the list. Click 'Next'.
-
-Proceed through the installation process for Microsoft Visual C++ 2013 (x86).
-
-
-Visit [Visual C++ Redistributable for Visual Studio 2015](https://microsoft.com/en-gb/download/details.aspx?id=48145).
-
-Click 'Download'.
-
-Select `vc_redist.x64.exe` from the list. Click 'Next'.
-
-Proceed through the installation process for Microsoft Visual C++ 2015 (x64).
+All of the default selections in the Git for Windows installer will suffice.
 
 
 ## Install MySQL Server
 
-Download the [MySQL Installer](http://dev.mysql.com/downloads/windows/installer).
+Download the [MySQL Installer](http://dev.mysql.com/downloads/windows/installer). Make sure to get the correct version of MySQL - Materia uses MySQL 5.7.
 
-Choose the **larger** of the two (currently `mysql-installer-community-5.7.20.0.msi`).
+Click **Looking for previous GA versions?** and select the most recent version of MySQL 5.7.
+
+Choose the **larger** of the two (currently `mysql-installer-community-5.7.22.1.msi`).
 
 > Select the **No thanks** option to download without signing up.
 
@@ -84,15 +63,15 @@ Choose **Custom** as setup type.
 
 In the list, choose the following items from the list on the left to install by clicking the green arrow pointing right:
 
-**MySQL Servers** -> **MySQL Server** -> **MySQL Server** (currently 5.7) -> **MySQL Server** (currently 5.7.20) - X64
+**MySQL Servers** -> **MySQL Server** -> **MySQL Server** (currently 5.7) -> **MySQL Server** - X64
 
-**Applications** -> **MySQL Workbench** -> **MySQL Workbench** (currently 6.3) -> **MySQL Workbench** (currently 6.3.9) - X64
+**Applications** -> **MySQL Workbench** -> **MySQL Workbench** (currently 6.3) -> **MySQL Workbench** - X64
 
-**Applications** -> **MySQL Utilities** -> **MySQL Utilities** (currently 1.6) -> **MySQL Utilities** (currently 1.6.5) - X64
+**Applications** -> **MySQL Utilities** -> **MySQL Utilities** (currently 1.6) -> **MySQL Utilities** - X64
 
-Click 'Next'
+Click 'Next'.
 
-Click 'Execute'.
+The MySQL Installer will indicate that there are uninstalled requirements, but it will take care of these for you once you click 'Execute'.
 
 Once the components are installed, clicking 'Next' should begin configuration of the MySQL server.
 
@@ -120,11 +99,11 @@ Click 'Next'.
 
 Click 'Finish'.
 
-## Create materia Database
+## Create Materia Database
 
 Start the MySQL Workbench application.
 
-Ignore the warning from MySQL Workbench that we're playing with forces beyond our control.
+Ignore the warning from MySQL Workbench regarding the operating system, it will work just fine.
 
 Click the only MySQL instance available and use the **root** user password set earlier.
 
@@ -266,26 +245,9 @@ Create the following `index.php` file in `C:/Apache24/htdocs`.
 Now visit [http://localhost/index.php](http://localhost/index.php) to verify the php info page is functioning.
 
 
-## Install Git
-
-Download and run the [Git Installer](https://git-for-windows.github.io/)
-
-Use all the default options, just keep clicking 'Next' until it installs.
-
-Click 'Finish' once it's done.
-
-
-## Install Node and Yarn
-
-Download and run [64 bit Windows Node Installer](https://nodejs.org/en/download/) using all the default settings.
-
-
-Download and run the [Yarn Installer](https://yarnpkg.com/lang/en/docs/install/#windows-tab).
-
-
 ## Create SSL Certs for HTTPS
 
-In Command Prompt:
+In Git Bash:
 
 ```
 > mkdir C:\ssl\private
@@ -325,30 +287,10 @@ Restart Apache:
 
 ## Install Materia
 
-Now, in **Git Bash**:
+Look up the list of [Materia releases] (https://github.com/ucfcdl/Materia/releases) and download the .tgz package containing the latest Materia release.
 
-```
-$ cd C:/
-$ git clone https://github.com/ucfcdl/Materia.git
-```
-You''ll be prompted for your Github username and password.
+Once downloaded, use 7-Zip to extract this package to 'C:/materia'.
 
-
-Now we'll install all the JavaScript dependencies
-
-```
-$ cd C:/Materia
-$ yarn install
-```
-
-Download [Composer](https://getcomposer.org/download/) and follow the **command-line** installation instructions.
-
-
-Install all the PHP libraries for Materia:
-
-```
-$ php composer.phar install --no-dev
-```
 
 ## Configure Materia
 
@@ -399,3 +341,18 @@ When prompted to populate default semesters, type `y`.
 > NOTE: the semester generator is written for UCF, in which case you'll have to handle generating those yourself in the [Semester script](https://github.com/ucfcdl/Materia/blob/master/fuel/packages/materia/tasks/semester.php).
 
 When prompted to create default users, type `y`. This will print out a set of default users and the generated passwords for those users - keep track of these.
+
+
+## Updating Materia
+
+Updating the version of Materia running on your server is as simple as downloading the latest release package and replacing the Materia directory with the new package, with one important exception: the production configuration.
+
+To prepare, in Git Bash, move into the C directory with `cd C:/`.
+
+Copy the Materia production configuration to a temporary location with `cp -rf materia/fuel/app/config/production production`, or any other desired directory name - this is just a temporary backup.
+
+Back up the current version of Materia by moving it to a different location with `mv materia materia-backup` or any other desired location - again, this is just a backup.
+
+Follow the instructions listed above to install Materia - again, get the latest .tgz package from [Materia releases] (https://github.com/ucfcdl/Materia/releases) and extract it to `C:/materia`, overwriting the old files in the process.
+
+Move the old production configuration back into place with `mv production materia/fuel/app/config/`.
