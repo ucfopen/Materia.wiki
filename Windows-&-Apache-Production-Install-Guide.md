@@ -291,6 +291,13 @@ Look up the list of [Materia releases] (https://github.com/ucfcdl/Materia/releas
 
 Once downloaded, use 7-Zip to extract this package to 'C:/materia'.
 
+You will also need to create a couple of directories before running the installer, as it will expect them to exist:
+```
+> cd C:/materia
+> mkdir fuel/app/logs
+> mkdir public/widgets
+```
+
 
 ## Configure Materia
 
@@ -343,16 +350,35 @@ When prompted to populate default semesters, type `y`.
 When prompted to create default users, type `y`. This will print out a set of default users and the generated passwords for those users - keep track of these.
 
 
+## Manual Corrections
+
+Currently a manual correction to **fuel/app/config/production/materia.php** is necessary in order to serve files and widgets correctly. Find the block reading `urls => [`, and comment out both lines contained in that array. When you're done, it'll look like this:
+
+```
+'urls' => [
+//	'static'  => 'https://localhost:8000',
+//	'engines' => 'https://localhost:8000/widget/'
+	],
+```
+
+
 ## Updating Materia
 
 Updating the version of Materia running on your server is as simple as downloading the latest release package and replacing the Materia directory with the new package, with one important exception: the production configuration.
 
 To prepare, in Git Bash, move into the C directory with `cd C:/`.
 
-Copy the Materia production configuration to a temporary location with `cp -rf materia/fuel/app/config/production production`, or any other desired directory name - this is just a temporary backup.
-
 Back up the current version of Materia by moving it to a different location with `mv materia materia-backup` or any other desired location - again, this is just a backup.
 
 Follow the instructions listed above to install Materia - again, get the latest .tgz package from [Materia releases] (https://github.com/ucfcdl/Materia/releases) and extract it to `C:/materia`, overwriting the old files in the process.
 
-Move the old production configuration back into place with `mv production materia/fuel/app/config/`.
+There are a few quick commands you'll need to run in order to copy some of the backed up material into the new files and prepare them for use:
+```
+> cp -r materia-backup/fuel/app/config/production materia/fuel/app/config/production
+> cp -r materia-backup/fuel/app/logs materia/fuel/app
+> cp -r materia-backup/public/widgets materia/public/widgets
+> cd materia
+> php oil r admin:make_paths_writable
+```
+
+This will bring everything back up to working order.
