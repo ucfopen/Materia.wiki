@@ -349,19 +349,6 @@ When prompted to populate default semesters, type `y`.
 
 When prompted to create default users, type `y`. This will print out a set of default users and the generated passwords for those users - keep track of these.
 
-
-## Manual Corrections
-
-Currently a manual correction to **fuel/app/config/production/materia.php** is necessary in order to serve files and widgets correctly. Find the block reading `urls => [`, and comment out both lines contained in that array. When you're done, it'll look like this:
-
-```
-'urls' => [
-//	'static'  => 'https://localhost:8000',
-//	'engines' => 'https://localhost:8000/widget/'
-	],
-```
-
-
 ## Updating Materia
 
 Updating the version of Materia running on your server is as simple as downloading the latest release package and replacing the Materia directory with the new package, with one important exception: the production configuration.
