@@ -4,13 +4,11 @@ This install guide runs you through installing Materia and all the required soft
 
 
 * Last Updated **May 2018**
-* Materia version: **v3.5.2**
+* Materia version: **v3.6.2**
 * Windows version: **Windows Server 2012**
 * Apache version: **2.4.28**
 * MySQL version: **5.7.20**
 * PHP version: **7.0.25**
-* Node version: **8.9.0**
-* Yarn version: **1.2.1**
 
 
 ## Relax Windows Security (optional?)
