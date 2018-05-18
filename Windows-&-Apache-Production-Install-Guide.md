@@ -317,7 +317,10 @@ Type `file` at the next prompt to choose a cache driver, then press Enter to acc
 
 Type `file` at the next prompt to choose a session driver, then press Enter to accept the default file location (or specify one if you want).
 
-Press Enter to accept the default PDO connection setting.
+When prompted to change the PDO connection string, type the following:
+```
+'mysql:host=localhost;dbname=materia'
+```
 
 For the next two options, make sure your Database user name and password match what you defined earlier in the MySQL step. If you'd like to use the generated password, make sure to make the appropriate changes through the MySQL Workbench.
 
