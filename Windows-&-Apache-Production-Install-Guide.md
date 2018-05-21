@@ -286,7 +286,7 @@ You will also need to create a couple of directories before running the installe
 ```
 cd C:/materia
 mkdir fuel/app/logs
-mkdir public/widgets
+mkdir public/widget
 ```
 
 
@@ -365,7 +365,7 @@ There are a few quick commands you'll need to run in order to copy some of the b
 ```
 cp -r materia-backup/fuel/app/config/production materia/fuel/app/config/production
 cp -r materia-backup/fuel/app/logs materia/fuel/app
-cp -r materia-backup/public/widgets materia/public/widgets
+cp -r materia-backup/public/widgets materia/public/widget
 cd materia
 php oil r admin:make_paths_writable
 ```
