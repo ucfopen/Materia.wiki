@@ -287,6 +287,7 @@ You will also need to create a couple of directories before running the installe
 cd C:/materia
 mkdir fuel/app/logs
 mkdir public/widget
+mkdir public/widget/test
 ```
 
 
