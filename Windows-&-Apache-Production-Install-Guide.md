@@ -125,9 +125,9 @@ Extract the 'Apache24' folder to the root of the C:/ drive (Result: **C:/Apache2
 In the command prompt (not PowerShell):
 
 ```
-> cd C:/Apache24/bin
-> httpd -k install
-> httpd -k start
+cd C:/Apache24/bin
+httpd -k install
+httpd -k start
 ```
 
 Verify that Apache is working by visiting [localhost](http://localhost) in your browser.
@@ -154,8 +154,8 @@ Save those changes.
 In Command Prompt:
 
 ```
-> cd C:/Apache24/bin
-> httpd -k restart
+cd C:/Apache24/bin
+httpd -k restart
 ```
 
 ## Add Apache to Path
@@ -227,8 +227,8 @@ Save the file.
 In Command Prompt:
 
 ```
-> cd C:/Apache24/bin
-> httpd -k restart
+cd C:/Apache24/bin
+httpd -k restart
 ```
 
 ## Test PHP
@@ -237,7 +237,6 @@ Create the following `index.php` file in `C:/Apache24/htdocs`.
 
 ```
 <?php phpinfo(); ?>
-
 ```
 
 Now visit [http://localhost/index.php](http://localhost/index.php) to verify the php info page is functioning.
@@ -248,9 +247,9 @@ Now visit [http://localhost/index.php](http://localhost/index.php) to verify the
 In Git Bash:
 
 ```
-> mkdir C:\ssl\private
-> mkdir C:\ssl\certs
-> openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout C:\ssl\private\materia-selfsigned.key -out C:\ssl\certs\materia-selfsigned.crt
+mkdir C:\ssl\private
+mkdir C:\ssl\certs
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout C:\ssl\private\materia-selfsigned.key -out C:\ssl\certs\materia-selfsigned.crt
 ```
 
 Provided the requested information at each prompt.
@@ -279,8 +278,8 @@ Substitue the following values:
 Restart Apache:
 
 ```
-> cd C:/Apache24/bin
-> httpd -k restart
+cd C:/Apache24/bin
+httpd -k restart
 ```
 
 ## Install Materia
@@ -291,9 +290,9 @@ Once downloaded, use 7-Zip to extract this package to 'C:/materia'.
 
 You will also need to create a couple of directories before running the installer, as it will expect them to exist:
 ```
-> cd C:/materia
-> mkdir fuel/app/logs
-> mkdir public/widgets
+cd C:/materia
+mkdir fuel/app/logs
+mkdir public/widgets
 ```
 
 
@@ -362,11 +361,11 @@ Follow the instructions listed above to install Materia - again, get the latest 
 
 There are a few quick commands you'll need to run in order to copy some of the backed up material into the new files and prepare them for use:
 ```
-> cp -r materia-backup/fuel/app/config/production materia/fuel/app/config/production
-> cp -r materia-backup/fuel/app/logs materia/fuel/app
-> cp -r materia-backup/public/widgets materia/public/widgets
-> cd materia
-> php oil r admin:make_paths_writable
+cp -r materia-backup/fuel/app/config/production materia/fuel/app/config/production
+cp -r materia-backup/fuel/app/logs materia/fuel/app
+cp -r materia-backup/public/widgets materia/public/widgets
+cd materia
+php oil r admin:make_paths_writable
 ```
 
 This will bring everything back up to working order.
