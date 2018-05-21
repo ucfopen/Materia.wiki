@@ -49,7 +49,7 @@ All of the default selections in the Git for Windows installer will suffice.
 
 Download the [MySQL Installer](http://dev.mysql.com/downloads/windows/installer). Make sure to get the correct version of MySQL - Materia uses MySQL 5.7.
 
-Click **Looking for previous GA versions?** and select the most recent version of MySQL 5.7. You can also go [straight to the 5.7 installer selection page] (https://dev.mysql.com/downloads/windows/installer/5.7.html).
+Click **Looking for previous GA versions?** and select the most recent version of MySQL 5.7. You can also go [straight to the 5.7 installer selection page](https://dev.mysql.com/downloads/windows/installer/5.7.html).
 
 Choose the **larger** of the two (currently `mysql-installer-community-5.7.22.1.msi`).
 
