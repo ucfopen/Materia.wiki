@@ -250,7 +250,7 @@ In Git Bash:
 ```
 > mkdir C:\ssl\private
 > mkdir C:\ssl\certs
-> C:\Apache24\bin\openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout C:\ssl\private\materia-selfsigned.key -out C:\ssl\certs\materia-selfsigned.crt
+> openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout C:\ssl\private\materia-selfsigned.key -out C:\ssl\certs\materia-selfsigned.crt
 ```
 
 Provided the requested information at each prompt.
