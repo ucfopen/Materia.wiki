@@ -272,7 +272,7 @@ Follow [Materia Apache Virtual Host Configuration](https://github.com/ucfcdl/Mat
 Substitue the following values:
 
 * replace all `materia.YOUR_DOMAIN.edu` with your domain (`localhost` for now)
-* replace all `/var/www/materia` with `C:/Materia`
+* replace all `/var/www/materia` with `C:/materia`
 * replace all `/etc/ssl/` with `C:/ssl`
 
 
