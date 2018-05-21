@@ -275,12 +275,6 @@ Substitue the following values:
 * replace all `/var/www/materia` with `C:/Materia`
 * replace all `/etc/ssl/` with `C:/ssl`
 
-Restart Apache:
-
-```
-cd C:/Apache24/bin
-httpd -k restart
-```
 
 ## Install Materia
 
@@ -348,6 +342,14 @@ When prompted to populate default semesters, type `y`.
 > NOTE: the semester generator is written for UCF, in which case you'll have to handle generating those yourself in the [Semester script](https://github.com/ucfcdl/Materia/blob/master/fuel/packages/materia/tasks/semester.php).
 
 When prompted to create default users, type `y`. This will print out a set of default users and the generated passwords for those users - keep track of these.
+
+Restart Apache:
+
+```
+cd C:/Apache24/bin
+httpd -k restart
+```
+
 
 ## Updating Materia
 
