@@ -194,7 +194,7 @@ Locate and **remove** the semicolon at the beginning of each of the following li
 5. `;extension=php_pdo_mysql.dll`
 
 
-## Add php to Path
+## Add PHP to Path
 
 Return to Windows **Control Panel** -> **System and Security** -> **System**
 
