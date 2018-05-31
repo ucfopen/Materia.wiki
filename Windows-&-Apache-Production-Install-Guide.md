@@ -110,7 +110,7 @@ CREATE USER 'materia'
 IDENTIFIED BY 'YOUR_PASSWORD_HERE';
 GRANT ALL ON `materia`.* TO 'materia'@'%';
 ```
-Be sure to replace 'YOUR_PASSWORD_HERE' with a password of your choosing. *Remember this password!* You'll need it later!
+Be sure to replace 'YOUR_PASSWORD_HERE' with a password of your choosing. **Remember this password!** You'll need it later!
 
 Click the leftmost 'Execute' (lightning bolt) button to run the above queries.
 
