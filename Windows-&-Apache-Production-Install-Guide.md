@@ -79,11 +79,7 @@ Leave everything alone on the first page, and click 'Next'.
 
 In the Accounts and Roles page, set the root user password as desired. **Remember this password.**
 
-Click **Add User** and create a `materia` user with the desired password. The role choices aren't perfect here, for now, choose **DB Admin**.
-
-> **Remember the materia user password too, you'll need to supply it to the Materia installation script later.**
-
-After creating the user, click 'Next'.
+Click 'Next'.
 
 Click 'Next' again.
 
@@ -97,7 +93,7 @@ Click 'Next'.
 
 Click 'Finish'.
 
-## Create Materia Database
+## Create Materia Database and User
 
 Start the MySQL Workbench application.
 
@@ -105,15 +101,20 @@ Ignore the warning from MySQL Workbench regarding the operating system, it will 
 
 Click the only MySQL instance available and use the **root** user password set earlier.
 
-Click the **Create a new schema in the connected server** button - looks like a **stack of pancakes with a plus sign**, fourth from the left.
+If a 'Query 1' tab is not already available, click the 'Create a new SQL tab for executing queries' (leftmost) button to create a new tab to run queries in.
 
-In the Name box, enter `materia` and click 'Apply'.
+Insert the following text:
+```
+CREATE DATABASE IF NOT EXISTS `materia`;
+CREATE USER 'materia'
+IDENTIFIED BY 'YOUR_PASSWORD_HERE';
+GRANT ALL ON `materia`.* TO 'materia'@'%';
+```
+Be sure to replace 'YOUR_PASSWORD_HERE' with a password of your choosing - remember this password, you'll need it later!
 
-Click 'Apply' in the new window that comes up.
+Click the leftmost 'Execute' (lightning bolt) button to run the above queries.
 
-Click 'Finish.'
-
-Close the workbench.
+After the queries run, close the workbench.
 
 
 ## Install Apache Web Server
