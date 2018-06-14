@@ -361,7 +361,7 @@ To prepare, in Git Bash, move into the C directory with `cd C:/`.
 
 Back up the current version of Materia by moving it to a different location with `mv materia materia-backup` or any other desired location - again, this is just a backup.
 
-Follow the instructions listed above to install Materia - again, get the latest .tgz package from [Materia releases] (https://github.com/ucfcdl/Materia/releases) and extract it to `C:/materia`, overwriting the old files in the process.
+Follow the instructions listed above to install Materia - again, get the latest .tgz package from [Materia releases](https://github.com/ucfcdl/Materia/releases) and extract it to `C:/materia`, overwriting the old files in the process.
 
 There are a few quick commands you'll need to run in order to copy some of the backed up material into the new files and prepare them for use:
 ```
