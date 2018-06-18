@@ -365,10 +365,10 @@ Follow the [instructions listed above](#install-materia) to install Materia - ag
 
 There are a few quick commands you'll need to run in order to copy some of the backed up material into the new files and prepare them for use:
 ```
-cp -r materia-backup/fuel/app/config/production materia/fuel/app/config/production
-cp -r materia-backup/fuel/app/modules/lti/config/production materia/fuel/app/modules/lti/config/production
+cp -r materia-backup/fuel/app/config/production materia/fuel/app/config/
+cp -r materia-backup/fuel/app/modules/lti/config/production materia/fuel/app/modules/lti/config/
 cp -r materia-backup/fuel/app/logs materia/fuel/app
-cp -r materia-backup/public/widgets materia/public/widget
+cp -r materia-backup/public/widgets materia/public/
 cd materia
 php oil r admin:make_paths_writable
 ```
