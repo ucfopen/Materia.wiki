@@ -368,7 +368,7 @@ There are a few quick commands you'll need to run in order to copy some of the b
 cp -r materia-backup/fuel/app/config/production materia/fuel/app/config/
 cp -r materia-backup/fuel/app/modules/lti/config/production materia/fuel/app/modules/lti/config/
 cp -r materia-backup/fuel/app/logs materia/fuel/app
-cp -r materia-backup/public/widgets materia/public/
+cp -r materia-backup/public/widget materia/public/
 cd materia
 php oil r admin:make_paths_writable
 ```
