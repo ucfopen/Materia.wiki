@@ -35,12 +35,12 @@ Download [Notepad++](https://notepad-plus-plus.org/), [SublimeText](https://www.
 
 ## A .tgz Extraction Utility
 
-Materia releases will be compressed and packaged in `.tgz` files, for which you will need an extraction utility. [7-Zip] (https://www.7-zip.org/) is recommended, as it is both free and very easy to use.
+Materia releases will be compressed and packaged in `.tgz` files, for which you will need an extraction utility. [7-Zip](https://www.7-zip.org/) is recommended, as it is both free and very easy to use.
 
 
 ## Git for Windows
 
-Git is no longer required to download and install Materia, but the tools available in [Git for Windows] (https://gitforwindows.org/) are still helpful for some of the other steps in the process - namely, Git Bash is a more readily usable terminal application over Command Prompt, and also enables the usage of an OpenSSL plugin for generating our own SSL certificates (more on that later).
+Git is no longer required to download and install Materia, but the tools available in [Git for Windows](https://gitforwindows.org/) are still helpful for some of the other steps in the process - namely, Git Bash is a more readily usable terminal application over Command Prompt, and also enables the usage of an OpenSSL plugin for generating our own SSL certificates (more on that later).
 
 All of the default selections in the Git for Windows installer will suffice.
 
