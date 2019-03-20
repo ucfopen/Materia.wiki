@@ -1,28 +1,28 @@
 This checklist should be used for each pull request before a new widget version is released.  Copy it to the pull request and go through it.
 
-* [ ] Tests Pass
-* [ ] If test coverage increased, minimum is updated to current coverage
-* [ ] Tested in current Chrome
-* [ ] Tested in current Edge
-* [ ] Tested in current Safari
-* [ ] Tested in current Firefox
-* [ ] Tested in IE 11
-* [ ] Tested with chromevox
-* [ ] Tested with VoiceOver
-* [ ] install.yaml values correct for this widget
-* [ ] install.yaml `supported_data` matches the type of questions you want to import
-* [ ] demo qset is a good example of typical use case
-* [ ] demo qset exemplifies as many of the widget's features as it can
-* [ ] .wigt file installs without errors
+* [ ] `yarn start` runs the MWDK
+* [ ] The widget uses the most recent version of the [MWDK](https://github.com/ucfopen/Materia-Widget-Dev-Kit)
+* [ ] `README.md` is in place, up to date, and follows the [template](https://github.com/ucfopen/materia-template-widget/blob/master/README.md)
+* [ ] The widget's icon is unique and all necessary sizes are included
 * [ ] `yarn build` creates a widget package
+* [ ] `package.json` contains correct description, title, license etc.
+* [ ] `yarn.lock` or `package-lock.json` is included an up to date in git
+* [ ] `install.yaml` values are correct for the widget
+* [ ] `install.yaml`'s `supported_data` property matches the type of questions you want to import
+* [ ] The `demo.json` qset is a good example of typical use case
+* [ ] The `demo.json` qset exemplifies as many of the widget's features as it can
+* [ ] If using `AngularJS`(https://angularjs.org/), try to use the [same version used in Materia](https://github.com/ucfopen/Materia/blob/master/fuel/app/config/js.php#L11)
+* [ ] The `.wigt` file installs without errors
+* [ ] Tested in current version of Chrome
+* [ ] Tested in current version of Edge
+* [ ] Tested in current version of Safari
+* [ ] Tested in current version of Firefox
+* [ ] Tested in IE 11
+* [ ] Tested with [ChromeVox](https://www.chromevox.com/)
+* [ ] Tested with [VoiceOver](https://www.apple.com/accessibility/mac/vision/)(OSX) or [Narrator](https://support.microsoft.com/en-us/help/17173/windows-10-hear-text-read-aloud)(Windows)
+* [ ] The current creator & player properly handle older versions of the qset if there are any (use unit tests to confirm this)
 * [ ] `yarn test` runs tests and coverage
-* [ ] `yarn start` runs the widget dev kit
+* [ ] The tests all pass
+* [ ] If test coverage total increased, minimum values in `package.json` are updated to current coverage
+* [ ] `package.json` version matches the release tag (use `yarn version` for this)
 * [ ] Travis file exists and will runs tests, build, and deploys release files
-* [ ] package.json version matches the release tag (use `yarn version` for this)
-* [ ] package.json contains correct description, title, license etc.
-* [ ] readme.md is in place, up to date, and follows the [template](https://github.com/ucfopen/materia-template-widget/blob/master/README.md)
-* [ ] widget icon is included and uniqe
-* [ ] current creator & player properly handle older versions of the qset if there are any (use unit tests for this)
-* [ ] widget uses the most recent version of the MWDK
-* [ ] yarn.lock or package-lock.json is included an up to date in git
-* [ ] if using angularjs - try to use the [same version used on Materia](https://github.com/ucfopen/Materia/blob/master/fuel/app/config/js.php#L11)
