@@ -7,6 +7,8 @@ This checklist should be used for each pull request before a new widget version 
 * [ ] Tested in current Safari
 * [ ] Tested in current Firefox
 * [ ] Tested in IE 11
+* [ ] Tested with chromevox
+* [ ] Tested with VoiceOver
 * [ ] install.yaml values correct for this widget
 * [ ] install.yaml `supported_data` matches the type of questions you want to import
 * [ ] demo qset is a good example of typical use case
