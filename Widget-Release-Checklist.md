@@ -16,7 +16,7 @@ This checklist should be used for each pull request before a new widget version 
 * [ ] `yarn test` runs tests and coverage
 * [ ] `yarn start` runs the widget dev kit
 * [ ] Travis file exists and will runs tests, build, and deploys release files
-* [ ] package.json version matches the release tag
+* [ ] package.json version matches the release tag (use `yarn version` for this)
 * [ ] package.json contains correct description, title, license etc.
 * [ ] readme.md is in place, up to date, and follows the [template](https://github.com/ucfopen/materia-template-widget/blob/master/README.md)
 * [ ] widget icon is included and uniqe
