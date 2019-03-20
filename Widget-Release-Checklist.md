@@ -22,3 +22,5 @@ This checklist should be used for each pull request before a new widget version 
 * [ ] widget icon is included and uniqe
 * [ ] current creator & player properly handle older versions of the qset if there are any (use unit tests for this)
 * [ ] widget uses the most recent version of the MWDK
+* [ ] yarn.lock or package-lock.json is included an up to date in git
+* [ ] if using angularjs - try to use the [same version used on Materia](https://github.com/ucfopen/Materia/blob/master/fuel/app/config/js.php#L11)
