@@ -1,7 +1,7 @@
 This checklist should be used for each pull request before a new widget version is released.  Copy it to the pull request and go through it.
 
 * [ ] Tests Pass
-* [ ] If test coverage increased, package.json minimum updated to current coverage
+* [ ] If test coverage increased, minimum is updated to current coverage
 * [ ] Tested in current Chrome
 * [ ] Tested in current Edge
 * [ ] Tested in current Safari
