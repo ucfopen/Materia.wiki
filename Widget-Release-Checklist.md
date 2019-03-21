@@ -9,6 +9,7 @@ This checklist should be used for each pull request before a new widget version 
 * [ ] `yarn.lock` or `package-lock.json` is included an up to date in git
 * [ ] `install.yaml` values are correct for the widget
 * [ ] `install.yaml`'s `supported_data` property matches the type of questions you want to import
+* [ ] `onQuestionImportComplete` is properly implemented and correctly imports questions of the allowed type(s)
 * [ ] The `demo.json` qset is a good example of typical use case
 * [ ] The `demo.json` qset exemplifies as many of the widget's features as it can
 * [ ] If using `AngularJS`(https://angularjs.org/), try to use the [same version used in Materia](https://github.com/ucfopen/Materia/blob/master/fuel/app/config/js.php#L11)
