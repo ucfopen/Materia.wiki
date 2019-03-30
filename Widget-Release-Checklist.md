@@ -29,3 +29,5 @@ This checklist should be used for each pull request before a new widget version 
 * [ ] If test coverage total increased, minimum values in `package.json` are updated to current coverage
 * [ ] `package.json` version matches the release tag (use `yarn version` for this)
 * [ ] Travis file exists and will runs tests, build, and deploys release files
+* [ ] Widget is added to materia team https://github.com/orgs/ucfopen/teams/materia
+* [ ] Perms are set to write materia-widget-managers team https://github.com/orgs/ucfopen/teams/materia-widget-managers
