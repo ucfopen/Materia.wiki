@@ -4,7 +4,7 @@ This checklist should be used for each pull request before a new widget version 
 * [ ] The widget uses the most recent version of the [MWDK](https://github.com/ucfopen/Materia-Widget-Dev-Kit)
 * [ ] Move every external library into dependencies (use webpack to move them into the widget, don't include 3rd party libs when possible)
 * [ ] `README.md` is in place, up to date, and follows the [template](https://github.com/ucfopen/materia-template-widget/blob/master/README.md)
-* [ ] LICENSE file is in place
+* [ ] LICENSE file is valid and in root directory
 * [ ] The widget's icon is unique and all necessary sizes are included
 * [ ] `yarn build` creates a widget package
 * [ ] `package.json` contains correct description, title, license etc.
