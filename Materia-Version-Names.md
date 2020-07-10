@@ -1,3 +1,7 @@
+## Code names for Materia releases
+
+We're huge fans of Final Fantasy, so our release code names come from themes within the game.  Below are a list of the names that are available along with the ones that have been used.
+
 ## The Summons Era
 
 * ~Alexander~
