@@ -38,7 +38,7 @@ Using environment variables allows you do define these configuration options in 
 
 ### The Easiest Option: Dot ENV
 
-In the root of Materia there are 2 config files that are automatically loaded, `.env` and `.env.local`.  The preferred approach is to copy `.env` into `.env.local` for customization.  This will make upgrading easier. `.env` is updated with Materia but `.env.local` isn't tracked by git so your changes won't be overwritten.  Once you finish customizing your `.env.local`, it's probably a good idea to delete any unmodified variables.  This has two benefits, your customized options are more visible and changes to materia in new releases won't be unintentionally overridden.
+In the root of Materia there are 2 config files that are automatically loaded, `.env` and `.env.local`.  The preferred approach is to copy `.env` into `.env.local` for customization.  This will make upgrading easier. `.env` is updated with Materia but `.env.local` isn't tracked by git so your changes won't be overwritten.  Once you finish customizing your `.env.local`, it's probably a good idea to clear any unmodified variables from it.  This has two benefits, your customized options are more visible and changes to materia in new releases won't be unintentionally overridden.
 
 Follow the main [Materia Readme](https://github.com/ucfopen/Materia#configuring) for understanding each configuration option.
 
