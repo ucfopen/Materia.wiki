@@ -1,0 +1,5 @@
+<a href="https://ucfopen.github.io/"><img height="60px" src="https://ucfopen.github.io/img/ucfopen-logo.svg" alt="UCF Open Logo"></a>
+
+Materia is a UCF open source project.
+
+[Documentation](https://ucfopen.github.io/Materia-Docs) || [Materia on Github](https://github.com/ucfopen/Materia) || [About UCF Open](https://ucfopen.github.io/)
