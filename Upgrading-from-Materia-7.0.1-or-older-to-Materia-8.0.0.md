@@ -1,8 +1,8 @@
-Materia 8.0.0 brings a major simplification for configuring new servers.  This guide should help anyone running an older copy of Materia upgrade to the new version
+Materia 8.0.0 brings a major simplification for configuring new servers.  This guide should help anyone running an older copy of Materia upgrade to the new version.
 
 ## Why Change
 
-FuelPHP, The framework that Materia is built on has a powerful and somewhat complex configuration system. It's great for developers, but it quickly became clear that it's painful for server admins that are just trying to get it running.  After helping several schools install Materia, we decided to make some changes.
+FuelPHP, the framework that Materia is built on, has a powerful and somewhat complex configuration system. It's great for developers, but it quickly became clear that it's painful for server admins that are just trying to get it running.  After helping several schools install Materia, we decided to make some changes.
 
 ## How is Configuration Changing
 
@@ -38,7 +38,7 @@ Using environment variables allows you do define these configuration options in 
 
 ### The Easiest Option: Dot ENV
 
-In the root of Materia there are 2 config files that are automatically loaded, `.env` and `.env.local`.  The preferred approach is to copy `.env` into `.env.local` for customization.  This will make upgrading easier. `.env` is updated with Materia but `.env.local` isn't tracked by git so your changes won't be overwritten.  Once you finish customizing your `.env.local`, it's probably a good idea to clear any unmodified variables from it.  This has two benefits, your customized options are more visible and changes to materia in new releases won't be unintentionally overridden.
+In the root directory of Materia there are 2 config files that are automatically loaded: `.env` and `.env.local`.  The preferred approach is to copy `.env` into `.env.local` for customization.  This will make upgrading easier. `.env` is updated with Materia but `.env.local` isn't tracked by git so your changes won't be overwritten.  Once you finish customizing your `.env.local`, it's probably a good idea to clear any unmodified variables from it.  This has two benefits: your customized options are more visible, and changes to Materia in new releases won't be unintentionally overridden.
 
 Follow the main [Materia Readme](https://github.com/ucfopen/Materia#configuring) for understanding each configuration option.
 
@@ -100,14 +100,14 @@ To customize `FUEL_LOG_THRESHOLD` in version 8, it is preferred to set it in `/.
 FUEL_LOG_THRESHOLD=99
 
 #config.log_handler
-# Optionaly set the log handler to stdout (like when you're using docker)
+# Optionally set the log handler to stdout (like when you're using docker)
 # [STDOUT|DEFAULT]
 #LOG_HANDLER=DEFAULT
 ```
 
 Take note that we've documented the original FuelPHP config param names in the Readme, so you'll be able to easily look up `log_threshold` to find the new environment variable name.
 
-That's the whole process, just continue to copy your old settings to `.env.local`, cross referencing the readme for mapping the configuration names to the new env vars.
+That's the whole process; just continue to copy your old settings to `.env.local`, cross referencing the Readme for mapping the configuration names to the new env vars.
 
 ## On Security
 
