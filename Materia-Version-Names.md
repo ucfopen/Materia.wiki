@@ -21,7 +21,7 @@ _Note: We only really started with proper versioning with the 3.0 release. We do
 * **9.0.0:** Typhoon
 * **10.0.0:** Phoenix
 
-## The Summons Era
+## Materia Summons from Final Fantasy 7
 
 * ~Alexander~
 * ~Bahamut~ (ZERO) (Neo)
