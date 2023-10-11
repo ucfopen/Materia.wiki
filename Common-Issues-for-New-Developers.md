@@ -2,7 +2,7 @@ If you're working on setting up Materia to contribute for the first time, there 
 
 ### Issues with Docker Compose
 
-As of Fall 2023, Materia remains incompatible with docker-compose v2. Your Docker Desktop application is configured to use compose v2 by default. This can be unchecked by going to settings -> general -> Use Docker Compose v2
+Materia version 10 was not written with specific support for Compose v2, but should be compatible with it. If you encounter failures related to compose, it may be worthwhile to try using an earlier version of Docker Desktop that provides the option to disable compose v2.
 
 ### Static assets not loading
 
