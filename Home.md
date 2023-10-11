@@ -7,7 +7,7 @@ The instructions in this wiki are applicable to Materia version 10 and later.
 ### First time setup
 
 1. Clone Materia locally (if you plan on making code changes, you should create a fork and clone it instead of cloning the ucfopen repo.)
-2. Ensure you have docker installed locally and disable `docker-compose v2` if enabled.
+2. Ensure you have docker installed locally.
 3. `cd docker` in the Materia repo directory, followed by `./run_first.sh`
 4. Run `docker-compose up`. This process must be kept running when working on your local dev instance.
 5. In a second terminal window or tab, navigate to the Materia repo directory and run `yarn install && yarn dev`
