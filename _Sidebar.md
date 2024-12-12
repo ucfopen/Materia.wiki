@@ -10,6 +10,10 @@
 * [Upgrading to Materia v10.3.0](https://github.com/ucfopen/Materia/wiki/Upgrading-to-Materia-v10.3.0)
 * [Upgrading from 7.0.1 or older to 8.0.0](https://github.com/ucfopen/Materia/wiki/Upgrading-from-Materia-7.0.1-or-older-to-Materia-8.0.0)
 
+**Management Commands**
+
+* [User Management](https://github.com/ucfopen/Materia/wiki/User-Management-Commands)
+
 **Historical**
 
 * [Materia Version Names](https://github.com/ucfopen/Materia/wiki/Materia-Version-Names)
